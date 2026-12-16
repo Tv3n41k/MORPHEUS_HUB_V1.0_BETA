@@ -601,3 +601,10 @@ h2 { font-size: 1.25rem; margin-bottom: 20px; }
   .squad-5 { display: flex !important; flex-wrap: wrap !important; }
   .squad-5 .sq-card { flex: 1 1 300px !important; }
 }
+/* Секретная панель Режима Бога */
+.god-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 6px; padding: 8px 12px; border-radius: 8px;
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.16), rgba(255, 30, 30, 0.12));
+  border: 1px solid #ffd700; font-size: 0.75rem; color: #ffd700;
+}
