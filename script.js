@@ -122,8 +122,9 @@ document.querySelectorAll('.blood-fx').forEach((cvs, idx) => {
   renderFrame();
 });
 /* 4. Оригинальный VOID DODGE + Онлайн-база Supabase (Чат и Рекорды) */
-const SB_URL = https://hkaotykchoxztktyshcg.supabase.co/rest/v1/
+const SB_URL = 'https://hkaotykchoxztktyshcg.supabase.co';
 const SB_KEY = 'sb_publishable_dDOvUwNAFUhE0vzmM7deew_daVpP11h';
+
 
 const cv = document.getElementById('cv'), cx = cv.getContext('2d');
 let run = 0, t0 = 0, score = 0, best = +(localStorage.getItem('d2_dodge') || 0);
