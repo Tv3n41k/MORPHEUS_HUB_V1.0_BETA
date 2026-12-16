@@ -166,11 +166,68 @@ async function pushScore(sc, sec) {
   } catch (e) {}
 }
 
+let godMode = false;
+
+function toggleGod(state) {
+  godMode = state;
+  const bar = document.getElementById('godBar');
+  if (bar) bar.style.display = godMode ? 'flex' : 'none';
+  if (typeof playClick === 'function') playClick(godMode ? 'open' : 'close');
+}
+
+async function setGodRecord() {
+  const val = parseInt(document.getElementById('godScoreInp').value, 10);
+  if (isNaN(val) || val < 0) return;
+  const fakeTime = val / 10;
+  best = Math.max(best, val);
+  localStorage.setItem('d2_dodge', best);
+  document.getElementById('bs').innerText = best;
+  await pushScore(val, fakeTime);
+  document.getElementById('godScoreInp').value = '';
+  if (typeof playClick === 'function') playClick('open');
+}
+async function clearTop() {
+  if (!confirm('Точно снести все рекорды из таблицы лидеров?')) return;
+  try {
+    await fetch(`${SB_URL}/rest/v1/scores?name=neq.___empty___`, {
+      method: 'DELETE',
+      headers: hdr()
+    });
+    localStorage.removeItem('d2_dodge');
+    best = 0;
+    document.getElementById('bs').innerText = '0';
+    loadData();
+    if (typeof playClick === 'function') playClick('close');
+  } catch (e) {}
+}
+
+async function clearChat() {
+  if (!confirm('Точно очистить всю историю чата гильдии?')) return;
+  try {
+    await fetch(`${SB_URL}/rest/v1/chat?id=gt.0`, {
+      method: 'DELETE',
+      headers: hdr()
+    });
+    document.getElementById('cbox').innerHTML = '';
+    loadData();
+    if (typeof playClick === 'function') playClick('close');
+  } catch (e) {}
+}
+
 async function sendMsg(e) {
   e.preventDefault();
-  if (!nick) { document.getElementById('reg-ov').classList.add('active'); return; }
   const inp = document.getElementById('cinp'), txt = inp.value.trim();
-  if (!txt) return; inp.value = '';
+  if (!txt) return;
+
+  // Секретный код в чат (не палится в базе!)
+  if (txt.toLowerCase() === '/god 1000-7') {
+    inp.value = '';
+    toggleGod(true);
+    return;
+  }
+
+  if (!nick) { document.getElementById('reg-ov').classList.add('active'); return; }
+  inp.value = '';
   const tm = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
   try {
     await fetch(`${SB_URL}/rest/v1/chat`, {
@@ -180,6 +237,7 @@ async function sendMsg(e) {
     loadData();
   } catch (e) {}
 }
+
 
 async function loadData() {
   const lb = document.getElementById('lb');
@@ -262,7 +320,9 @@ function loop(now) {
   for (let j = 0; j < 440; j += 40) { cx.beginPath(); cx.moveTo(0, j); cx.lineTo(720, j); cx.stroke(); }
 
   if (waitMove) {
-    cx.fillStyle = '#ff1e1e'; cx.shadowColor = '#ff5252'; cx.shadowBlur = 16;
+    cx.fillStyle = godMode ? '#ffd700' : '#ff1e1e';
+    cx.shadowColor = godMode ? '#ffd700' : '#ff5252';
+    cx.shadowBlur = 16;
     cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); cx.shadowBlur = 0;
     cx.fillStyle = '#fff'; cx.font = 'bold 15px JetBrains Mono, monospace'; cx.textAlign = 'center';
     cx.fillText('НАЖМИ WASD / СТРЕЛКИ ИЛИ КЛИКНИ ПО ПОЛЮ!', 360, 165);
@@ -291,21 +351,33 @@ function loop(now) {
   if (runes.filter(r => !r.got).length < 2 && Math.random() < dt * 0.7) runes.push({ x: 40 + Math.random() * 640, y: 40 + Math.random() * 360, got: 0 });
 
   runes.forEach(r => { if (r.got) return; cx.fillStyle = '#ffd700'; cx.beginPath(); cx.arc(r.x, r.y, 10, 0, 7); cx.fill(); if (Math.hypot(p.x - r.x, p.y - r.y) < p.r + 10) r.got = 1; });
+
   for (let i = suns.length - 1; i >= 0; i--) {
     const s = suns[i]; s.t -= dt; cx.strokeStyle = '#ff1e1e'; cx.lineWidth = 2; cx.beginPath(); cx.arc(s.x, s.y, 46, 0, 7); cx.stroke();
     cx.fillStyle = `rgba(255,30,30,${0.15 + (1.35 - s.t) * 0.25})`; cx.beginPath(); cx.arc(s.x, s.y, 46 * (1 - s.t / 1.35), 0, 7); cx.fill();
-    if (s.t <= 0) { if (Math.hypot(p.x - s.x, p.y - s.y) < 34) return over('Тебя сжёг Sun Strike!', el); suns.splice(i, 1); }
+    if (s.t <= 0) {
+      if (!godMode && Math.hypot(p.x - s.x, p.y - s.y) < 34) return over('Тебя сжёг Sun Strike!', el);
+      suns.splice(i, 1);
+    }
   }
+
   for (let i = hooks.length - 1; i >= 0; i--) {
     const h = hooks[i]; h.x += h.vx * dt; h.y += h.vy * dt; cx.strokeStyle = '#a0a0ab'; cx.lineWidth = 4; cx.beginPath();
     cx.moveTo(h.x - h.vx * 0.06, h.y - h.vy * 0.06); cx.lineTo(h.x, h.y); cx.stroke();
     cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(h.x, h.y, 6, 0, 7); cx.fill();
-    if (Math.hypot(p.x - h.x, p.y - h.y) < 12) return over('Пудж поймал тебя на хук!', el);
+    if (!godMode && Math.hypot(p.x - h.x, p.y - h.y) < 12) return over('Пудж поймал тебя на хук!', el);
     if (h.x < -50 || h.x > 770 || h.y < -50 || h.y > 490) hooks.splice(i, 1);
   }
-  cx.fillStyle = '#ff1e1e'; cx.shadowColor = '#ff5252'; cx.shadowBlur = 16; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); cx.shadowBlur = 0;
+
+  cx.fillStyle = godMode ? '#ffd700' : '#ff1e1e';
+  cx.shadowColor = godMode ? '#ffd700' : '#ff5252';
+  cx.shadowBlur = 16;
+  cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+  cx.shadowBlur = 0;
   raf = requestAnimationFrame(loop);
 }
+
+
 /* 5. Всплывающее окно сигнатурок (локальные .jpg + зеркало Steam + стильная заглушка) */
 const MIRROR_CDN = 'https://steamstatic.com';
 const SQUAD_SIGS = {
