@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIAH // HUB — Ye thrilling morpheus</title>
+    <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <div class="scanlines"></div>
+
+  <!-- Закреплённая шапка навигации -->
+  <header class="topbar">
+    <div class="brand">KIAH<span>//</span>HUB</div>
+    <nav class="tabs">
+      <button class="tab active" onclick="openTab('guild', this)">01. ГИЛЬДИЯ [#kiah]</button>
+      <button class="tab" onclick="openTab('stats', this)">02. СТАТА & БИЛДЫ</button>
+      <button class="tab" onclick="openTab('game', this)">03. VOID DODGE & ЧАТ</button>
+    </nav>
+    <div class="top-actions">
+      <button class="copy-btn" id="sfxBtn" onclick="toggleSfx()">🔊 SFX: ON</button>
+      <button class="copy-btn" onclick="copyId(this)" data-id="1076199153">ID: 1076199153 [COPY]</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== ВКЛАДКА 1: ГИЛЬДИЯ И СОСТАВ ==================== -->
+    <section id="tab-guild" class="view active">
+      <div class="guild-header card">
+        <div class="gh-main">
+          <div class="steam-frame">
+            <div class="bezel-3d"></div>
+            <img src="guild.jpg" alt="Ye thrilling morpheus" onerror="this.src='https://placehold.co'">
+            <canvas class="blood-fx"></canvas>
+          </div>
+          <div class="gh-title">
+            <div class="guild-tag">GUILD TAG // <span>[#kiah]</span></div>
+            <h1 class="glitch" data-text="Ye thrilling morpheus">Ye thrilling morpheus</h1>
+            <p class="gh-sub">DOTA 2 PARTY // COLD MIND • NO MERCY • 1000-7</p>
+          </div>
+        </div>
+
+        <div class="tier-box">
+          <div class="tier-emblem">✦</div>
+          <div class="tier-info">
+            <span class="tier-lbl">РАЗРЯД ГИЛЬДИИ</span>
+            <b class="tier-name">CRIMSON IMMORTAL</b>
+            <small>99.9-Й ПРОЦЕНТИЛЬ // 77 353 PTS</small>
+            <div class="tier-bar"><div class="tier-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>// СОСТАВ ГИЛЬДИИ [#kiah] <span class="hint">(КЛИК ПО КАРТОЧКЕ — ПОДРОБНЫЕ СИГНАТУРКИ)</span></h2>
+        <div class="squad-5">
+          <!-- 1. TVEN -->
+          <div class="sq-card" onclick="openSigs('tven')">
+            <div class="sq-top">
+              <div class="steam-frame sm"><div class="bezel-3d"></div><img src="tven.jpg" alt="TVEN"><canvas class="blood-fx"></canvas></div>
+              <div class="sq-meta">
+                <div class="sq-row-h"><b class="sq-nick">TVEN</b><span class="sig-hint">SIGS ↗</span></div>
+                <span class="role">MIDLANER // POS 2</span>
+                <small>Темповый мид, спейс и контроль карты</small>
+                <div class="mini-pool">
+                  <img src="nevermore.jpg" alt="SF"><img src="void_spirit.jpg" alt="Void"><img src="earthshaker.jpg" alt="ES">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. ZXCИЛЬЮХАZXC -->
+          <div class="sq-card" onclick="openSigs('ilya')">
+            <div class="sq-top">
+              <div class="steam-frame sm"><div class="bezel-3d"></div><img src="ilya.jpg" alt="ZXCИЛЬЮХАZXC"><canvas class="blood-fx"></canvas></div>
+              <div class="sq-meta">
+                <div class="sq-row-h"><b class="sq-nick">ZXCИЛЬЮХАZXC</b><span class="sig-hint">SIGS ↗</span></div>
+                <span class="role">CARRY // POS 1</span>
+                <small>Пианино-бог и прокасты по таймингу</small>
+                <div class="mini-pool">
+                  <img src="invoker.jpg" alt="Invoker"><img src="ember_spirit.jpg" alt="Ember">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. фрукты -->
+          <div class="sq-card" onclick="openSigs('nekita')">
+            <div class="sq-top">
+              <div class="steam-frame sm"><div class="bezel-3d"></div><img src="nekita.jpg" alt="фрукты"><canvas class="blood-fx"></canvas></div>
+              <div class="sq-meta">
+                <div class="sq-row-h"><b class="sq-nick">фрукты</b><span class="sig-hint">SIGS ↗</span></div>
+                <span class="role">CARRY // POS 1</span>
+                <small>Рампаги и соло-снос вражеских будок</small>
+                <div class="mini-pool">
+                  <img src="tiny.jpg" alt="Tiny"><img src="axe.jpg" alt="Axe"><img src="nevermore.jpg" alt="SF">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. даже в тёмные -->
+          <div class="sq-card" onclick="openSigs('roma')">
+            <div class="sq-top">
+              <div class="steam-frame sm"><div class="bezel-3d"></div><img src="roma.jpg" alt="даже в тёмные"><canvas class="blood-fx"></canvas></div>
+              <div class="sq-meta">
+                <div class="sq-row-h"><b class="sq-nick">даже в тёмные</b><span class="sig-hint">SIGS ↗</span></div>
+                <span class="role">SEMI-CARRY // POS 4-5</span>
+                <small>Полу-керри на саппорте с кучей фрагов</small>
+                <div class="mini-pool">
+                  <img src="hoodwink.jpg" alt="Hoodwink"><img src="gyrocopter.jpg" alt="Gyro"><img src="bex_and_bog.jpg" alt="Bex" onerror="this.style.display='none'">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Kenie_Suus -->
+          <div class="sq-card" onclick="openSigs('igor')">
+            <div class="sq-top">
+              <div class="steam-frame sm"><div class="bezel-3d"></div><img src="igor.jpg" alt="Kenie_Suus"><canvas class="blood-fx"></canvas></div>
+              <div class="sq-meta">
+                <div class="sq-row-h"><b class="sq-nick">Kenie_Suus</b><span class="sig-hint">SIGS ↗</span></div>
+                <span class="role">HARD SUPPORT // POS 5</span>
+                <small>Легенда 40 киллов в первой катке и Карнавал</small>
+                <div class="mini-pool">
+                  <img src="pudge.jpg" alt="Pudge"><img src="phantom_assassin.jpg" alt="PA">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Модалка сигнатурок -->
+    <div id="sigModal" class="modal-bg" onclick="if(event.target===this) closeSigs()">
+      <div class="modal-box card">
+        <div class="m-head">
+          <div><span id="mRole" class="role">ROLE</span><h3 id="mNick" class="sq-nick">NICK</h3></div>
+          <button class="close-btn" onclick="closeSigs()">✕</button>
+        </div>
+        <div id="mHeroes" class="m-heroes"></div>
+      </div>
+    </div>
+    <!-- ==================== ВКЛАДКА 2: СТАТИСТИКА МАТЧА #9145933017 & БИЛДЫ ==================== -->
+    <section id="tab-stats" class="view">
+      <div class="strip">
+        <div class="st-item"><b>POS 2</b><span>MAIN ROLE</span></div>
+        <div class="st-item red"><b>54.8%</b><span>PARTY WINRATE</span></div>
+        <div class="st-item"><b>4.12</b><span>AVG KDA</span></div>
+        <div class="st-item"><b>KNIGHT</b><span>CALIBRATION LOBBY</span></div>
+      </div>
+
+      <div class="sec">
+        <div class="scoreboard card" id="matchBoard">
+          <div class="sb-head">
+            <div>
+              <span class="sb-tag" id="sbMode">MATCH #9145933017 // OPENDOTA LIVE</span>
+              <h3 id="sbTitle">ЗАГРУЗКА ДАННЫХ МАТЧА <span>#9145933017</span>...</h3>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <div class="sb-meta">ДЛИТЕЛЬНОСТЬ: <b id="sbDur">--:--</b></div>
+              <button class="btn-red sm-btn" onclick="loadMatch9145933017(true)">↻ ОБНОВИТЬ</button>
+            </div>
+          </div>
+
+          <div class="sb-table-wrap">
+            <table class="sb-table">
+              <thead>
+                <tr>
+                  <th>ИГРОК / ГЕРОЙ</th>
+                  <th>LVL</th>
+                  <th>K / D / A</th>
+                  <th>NET</th>
+                  <th>СЛОТЫ ПРЕДМЕТОВ</th>
+                </tr>
+              </thead>
+              <tbody id="sbBody">
+                <tr><td colspan="5" style="text-align:center;color:var(--mut);padding:24px">Получаем статистику вашей пятёрки с серверов Dota 2...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>// РАБОЧИЕ БИЛДЫ (НАЖМИ НА ГЕРОЯ)</h2>
+        <div class="grid-3">
+          <div class="card build-card" onclick="this.classList.toggle('open')">
+            <div class="bc-top"><b>Void Spirit</b><span>MID // TEMPO</span></div>
+            <p class="bc-desc">Влёт с Astral Step → вытягивание кнопок → эскейп в Dissimilate.</p>
+            <div class="bc-items">Старт: 3 Branches + Tango + Faerie<br>Кор: Bottle → Treads → Witch Blade → Aghanim → BKB → Kaya & Sange</div>
+          </div>
+          <div class="card build-card" onclick="this.classList.toggle('open')">
+            <div class="bc-top"><b>Shadow Fiend</b><span>MID // MAGIC / PHYS</span></div>
+            <p class="bc-desc">Быстрый фарм пачек и стаков койлами, врыв во вторую волну.</p>
+            <div class="bc-items">Маг: Travels → Eul → Blink → BKB → Yasha & Kaya<br>Физ: Treads → Dragon Lance → BKB → Hurricane Pike → Daedalus</div>
+          </div>
+          <div class="card build-card" onclick="this.classList.toggle('open')">
+            <div class="bc-top"><b>Earthshaker</b><span>MID / ROAM // BURST</span></div>
+            <p class="bc-desc">Заряженный тотем до прыжка → Blink → удар → Echo Slam → второй тотем.</p>
+            <div class="bc-items">Старт: 4 Branches + Tango + Faerie<br>Кор: Arcanes → Blink Dagger → Shard → Kaya & Sange → BKB</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 3: VOID DODGE & ЧАТ ==================== -->
+    <section id="tab-game" class="view">
+      <div class="game-layout">
+        <div class="card game-panel">
+          <div class="gp-top">
+            <span>ОЧКИ: <b id="sc">0</b></span>
+            <span>ВРЕМЯ: <b id="tm">0.0с</b></span>
+            <span>ЛИЧНЫЙ: <b id="bs">0</b></span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="cv" width="720" height="440"></canvas>
+            <div class="g-overlay" id="ov">
+              <h3 id="ot">VOID SKILLSHOT DODGE</h3>
+              <p id="od">Уворачивайся от хуков и санстрайков, бей рекорды друзей в общей таблице!</p>
+              <button class="btn-red" onclick="start()">▶ ИГРАТЬ</button>
+            </div>
+          </div>
+          <div class="gp-bot">
+            <span>Мышь / Палец / WASD</span>
+            <button class="btn-red sm-btn" id="blk" onclick="doBlink()">⚡ BLINK [SPACE]</button>
+          </div>
+        </div>
+
+        <div class="side-panel">
+          <div class="card lb-box">
+            <div class="sec-h"><span>🏆 ТОП ИГРОКОВ</span><span id="db-st">LIVE</span></div>
+            <div class="nick-row">
+              <input class="inp" id="pname" maxlength="16" placeholder="Твой ник">
+              <button class="btn-red sm-btn" onclick="saveNick()">OK</button>
+            </div>
+            <ul class="lb-list" id="lb"><li class="lb-item">Загрузка рекордов...</li></ul>
+          </div>
+
+          <div class="card chat-box">
+            <div class="sec-h"><span>💬 ЧАТ ГИЛЬДИИ [#kiah]</span><span>ONLINE</span></div>
+            <div class="chat-box-msgs" id="cbox"></div>
+            <form class="nick-row" style="margin:0" onsubmit="sendMsg(event)">
+              <input class="inp" id="cinp" maxlength="120" placeholder="Написать в чат...">
+              <button class="btn-red sm-btn" type="submit">➤</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-bg" id="reg-ov" style="z-index:60">
+      <div class="modal-box card" style="text-align:center;max-width:400px">
+        <h3 class="sq-nick" style="font-size:1.5rem;margin-bottom:8px">ВХОД В ГИЛЬДИЮ</h3>
+        <p style="font-size:0.8rem;color:var(--mut);margin-bottom:16px">Введи свой игровой ник, чтобы попасть в общую таблицу рекордов и чат:</p>
+        <form onsubmit="regUser(event)" style="display:flex;gap:8px">
+          <input class="inp" id="reg-inp" maxlength="16" placeholder="Напр. ZXCИЛЬЮХАZXC" required>
+          <button class="btn-red sm-btn" type="submit">ВОЙТИ</button>
+        </form>
+      </div>
+    </div>
+      <footer class="hub-footer">
+      <span>KIAH // HUB v2.4.2</span>
+      <span>GUILD: YE THRILLING MORPHEUS [#kiah]</span>
+      <span>STATUS: <b>ONLINE // 1000-7</b></span>
+    </footer>
+  </main>
+
+</main>
+
+  <script src="script.js"></script>
+</body>
+</html>
