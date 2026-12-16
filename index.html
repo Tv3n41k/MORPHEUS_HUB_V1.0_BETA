@@ -232,6 +232,17 @@
             <button class="btn-red sm-btn" id="blk" onclick="doBlink()">⚡ BLINK [SPACE]</button>
           </div>
         </div>
+                    <div id="godBar" class="god-bar" style="display:none">
+            <span>👑 GOD MODE: <b>ВКЛ</b></span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <input id="godScoreInp" class="inp" type="number" placeholder="Рекорд" style="width:110px;padding:5px 8px">
+              <button class="btn-red sm-btn" onclick="setGodRecord()">В ТОП</button>
+              <button class="copy-btn" onclick="clearTop()" title="Обнулить всю таблицу рекордов">🗑 ТОП</button>
+              <button class="copy-btn" onclick="clearChat()" title="Очистить весь чат">🗑 ЧАТ</button>
+              <button class="copy-btn" onclick="toggleGod(false)">✕</button>
+            </div>
+          </div>
+
 
         <div class="side-panel">
           <div class="card lb-box">
